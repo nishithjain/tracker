@@ -1,0 +1,3 @@
+-dontwarn kotlin.**
+-keep class androidx.room.** { *; }
+-keep class kotlinx.serialization.** { *; }

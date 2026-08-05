@@ -1,0 +1,274 @@
+{
+  "workout": {
+    "id": "daily_mobility_routine",
+    "name": "Daily Mobility Routine",
+    "description": "Daily mobility, activation and stretching routine"
+  },
+  "sections": [
+    {
+      "id": "mobility",
+      "name": "Mobility",
+      "description": "10 repetitions unless otherwise mentioned",
+      "order": 1,
+      "exercises": [
+        {
+          "id": "cat_cow",
+          "name": "Cat–Cow",
+          "order": 1,
+          "tracking_type": "reps",
+          "target_reps": 10,
+          "per_side": false,
+          "instructions": "Perform 10 controlled repetitions.",
+          "active": true
+        },
+        {
+          "id": "crossover_step_supine",
+          "name": "Crossover Step – Supine",
+          "order": 2,
+          "tracking_type": "reps",
+          "target_reps": 10,
+          "per_side": true,
+          "instructions": "Perform 10 repetitions on each side.",
+          "active": true
+        },
+        {
+          "id": "ninety_ninety_hip_rotations",
+          "name": "90/90 Hip Rotations",
+          "order": 3,
+          "tracking_type": "reps",
+          "target_reps": 10,
+          "per_side": true,
+          "instructions": "Perform 10 rotations on each side.",
+          "active": true
+        },
+        {
+          "id": "crossover_step_prone",
+          "name": "Crossover Step – Prone",
+          "order": 4,
+          "tracking_type": "reps",
+          "target_reps": 10,
+          "per_side": true,
+          "instructions": "Perform 10 repetitions on each side.",
+          "active": true
+        },
+        {
+          "id": "prone_angels",
+          "name": "Prone Angels",
+          "order": 5,
+          "tracking_type": "reps",
+          "target_reps": 10,
+          "per_side": false,
+          "instructions": "Perform 10 repetitions.",
+          "active": true
+        },
+        {
+          "id": "worlds_greatest_stretch",
+          "name": "World's Greatest Stretch",
+          "order": 6,
+          "tracking_type": "reps",
+          "target_reps": 10,
+          "per_side": true,
+          "instructions": "Perform 10 repetitions on each side.",
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": "activation",
+      "name": "Activation",
+      "description": "Activation exercises to prepare the body",
+      "order": 2,
+      "exercises": [
+        {
+          "id": "bird_dog_with_band",
+          "name": "Bird Dog with Band",
+          "order": 1,
+          "tracking_type": "reps",
+          "target_reps": 10,
+          "per_side": true,
+          "instructions": "Perform 10 repetitions on each side.",
+          "active": true
+        },
+        {
+          "id": "beast_hold_abduction_with_band",
+          "name": "Beast Hold Abduction with Band",
+          "order": 2,
+          "tracking_type": "reps",
+          "target_reps": 10,
+          "per_side": false,
+          "instructions": "Hold the position and complete 10 repetitions.",
+          "active": true
+        },
+        {
+          "id": "three_point_reach_with_band",
+          "name": "Three-Point Reach with Band",
+          "order": 3,
+          "tracking_type": "reps",
+          "target_reps": 5,
+          "per_side": true,
+          "instructions": "Perform 5 repetitions on each side.",
+          "active": true
+        },
+        {
+          "id": "long_bridge_march_with_band",
+          "name": "Long Bridge March with Band",
+          "order": 4,
+          "tracking_type": "reps",
+          "target_reps": 10,
+          "per_side": true,
+          "instructions": "Perform 10 repetitions on each leg.",
+          "active": true
+        },
+        {
+          "id": "iyta_raises",
+          "name": "I–Y–T–A Raises",
+          "order": 5,
+          "tracking_type": "reps",
+          "target_reps": 10,
+          "per_side": false,
+          "instructions": "Perform 10 reps each for I, Y, T and A.",
+          "active": true
+        },
+        {
+          "id": "wall_sit",
+          "name": "Wall Sit",
+          "order": 6,
+          "tracking_type": "seconds",
+          "target_seconds": 30,
+          "per_side": false,
+          "instructions": "Hold the wall sit position for 30 seconds.",
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": "cool_down_and_stretching",
+      "name": "Cool-down and Stretching",
+      "description": "Hold each stretch for 10–20 seconds.",
+      "order": 3,
+      "exercises": [
+        {
+          "id": "childs_pose",
+          "name": "Child's Pose",
+          "order": 1,
+          "tracking_type": "hold_range",
+          "minimum_seconds": 10,
+          "maximum_seconds": 20,
+          "per_side": false,
+          "instructions": "Hold for 10 to 20 seconds.",
+          "active": true
+        },
+        {
+          "id": "thread_the_needle",
+          "name": "Thread the Needle",
+          "order": 2,
+          "tracking_type": "hold_range",
+          "minimum_seconds": 10,
+          "maximum_seconds": 20,
+          "per_side": true,
+          "instructions": "Hold the stretch for 10 to 20 seconds on each side.",
+          "active": true
+        },
+        {
+          "id": "ninety_ninety_hip_stretch",
+          "name": "90/90 Hip Stretch",
+          "order": 3,
+          "tracking_type": "hold_range",
+          "minimum_seconds": 10,
+          "maximum_seconds": 20,
+          "per_side": true,
+          "instructions": "Hold for 10 to 20 seconds on each side.",
+          "active": true
+        },
+        {
+          "id": "figure_four_glute_stretch",
+          "name": "Figure-4 Glute Stretch",
+          "order": 4,
+          "tracking_type": "hold_range",
+          "minimum_seconds": 10,
+          "maximum_seconds": 20,
+          "per_side": true,
+          "instructions": "Hold the stretch for 10 to 20 seconds on each side.",
+          "active": true
+        },
+        {
+          "id": "hip_flexor_stretch_low_lunge",
+          "name": "Hip Flexor Stretch – Low Lunge",
+          "order": 5,
+          "tracking_type": "hold_range",
+          "minimum_seconds": 10,
+          "maximum_seconds": 20,
+          "per_side": true,
+          "instructions": "Hold for 10 to 20 seconds on each side.",
+          "active": true
+        },
+        {
+          "id": "hamstring_stretch_low_lunge",
+          "name": "Hamstring Stretch – Low Lunge",
+          "order": 6,
+          "tracking_type": "hold_range",
+          "minimum_seconds": 10,
+          "maximum_seconds": 20,
+          "per_side": true,
+          "instructions": "Hold for 10 to 20 seconds on each side.",
+          "active": true
+        },
+        {
+          "id": "quadriceps_stretch",
+          "name": "Quadriceps Stretch",
+          "order": 7,
+          "tracking_type": "hold_range",
+          "minimum_seconds": 10,
+          "maximum_seconds": 20,
+          "per_side": true,
+          "instructions": "Hold for 10 to 20 seconds on each side.",
+          "active": true
+        },
+        {
+          "id": "calf_stretch_wall",
+          "name": "Calf Stretch – Wall",
+          "order": 8,
+          "tracking_type": "hold_range",
+          "minimum_seconds": 10,
+          "maximum_seconds": 20,
+          "per_side": true,
+          "instructions": "Hold for 10 to 20 seconds on each side.",
+          "active": true
+        },
+        {
+          "id": "doorway_chest_stretch",
+          "name": "Doorway Chest Stretch",
+          "order": 9,
+          "tracking_type": "hold_range",
+          "minimum_seconds": 10,
+          "maximum_seconds": 20,
+          "per_side": false,
+          "instructions": "Hold the stretch for 10 to 20 seconds.",
+          "active": true
+        },
+        {
+          "id": "cross_body_shoulder_stretch",
+          "name": "Cross-body Shoulder Stretch",
+          "order": 10,
+          "tracking_type": "hold_range",
+          "minimum_seconds": 10,
+          "maximum_seconds": 20,
+          "per_side": true,
+          "instructions": "Hold for 10 to 20 seconds on each side.",
+          "active": true
+        },
+        {
+          "id": "wrist_flexor_extensor_stretch",
+          "name": "Wrist Flexor and Extensor Stretch",
+          "order": 11,
+          "tracking_type": "hold_range",
+          "minimum_seconds": 10,
+          "maximum_seconds": 20,
+          "per_side": true,
+          "instructions": "Hold for 10 to 20 seconds on each side.",
+          "active": true
+        }
+      ]
+    }
+  ]
+}

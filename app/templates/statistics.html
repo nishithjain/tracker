@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="statistics-page">
+    <div class="page-header">
+        <div class="title-row">
+            <div>
+                <p class="section-label">Statistics</p>
+                <h1>Progress overview</h1>
+            </div>
+        </div>
+    </div>
+    <div class="statistics-grid">
+        <div class="stat-card card">
+            <h2>Current streak</h2>
+            <p>{{ statistics.current_streak }} days</p>
+        </div>
+        <div class="stat-card card">
+            <h2>Longest streak</h2>
+            <p>{{ statistics.longest_streak }} days</p>
+        </div>
+        <div class="stat-card card">
+            <h2>Last 7 days</h2>
+            <p>{{ statistics.completed_last_7_days }} completed</p>
+        </div>
+        <div class="stat-card card">
+            <h2>This month</h2>
+            <p>{{ statistics.completed_current_month }} completed</p>
+        </div>
+        <div class="stat-card card full-width">
+            <h2>Overall completion</h2>
+            <div class="meter">
+                <div class="meter-fill" style="width: {{ statistics.overall_completion_percentage }}%"></div>
+            </div>
+            <p>{{ statistics.overall_completion_percentage }}%</p>
+        </div>
+        <div class="stat-card card full-width">
+            <h2>Total completed exercises</h2>
+            <p>{{ statistics.total_completed_exercises }}</p>
+        </div>
+    </div>
+    <div class="card skip-list">
+        <h2>Most frequently skipped exercises</h2>
+        {% if statistics.most_frequently_skipped %}
+            <ul>
+                {% for item in statistics.most_frequently_skipped %}
+                    <li>
+                        <span>{{ item.name }}</span>
+                        <strong>{{ item.skipped_times }} skipped</strong>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No skipped exercise data available yet.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

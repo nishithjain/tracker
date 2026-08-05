@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="history-page">
+    <div class="page-header">
+        <div class="title-row">
+            <div>
+                <p class="section-label">History</p>
+                <h1>Workout history</h1>
+            </div>
+            <div class="filter-group">
+                <a class="button button-secondary {% if selected_filter == '7' %}active{% endif %}" href="{{ url_for('main.history', filter='7') }}">Last 7 days</a>
+                <a class="button button-secondary {% if selected_filter == '30' %}active{% endif %}" href="{{ url_for('main.history', filter='30') }}">Last 30 days</a>
+                <a class="button button-secondary {% if selected_filter == 'month' %}active{% endif %}" href="{{ url_for('main.history', filter='month') }}">This month</a>
+                <a class="button button-secondary {% if selected_filter == 'all' %}active{% endif %}" href="{{ url_for('main.history', filter='all') }}">All</a>
+            </div>
+        </div>
+    </div>
+    <div class="history-list card">
+        {% if days %}
+            <div class="history-grid">
+                {% for day in days %}
+                    <a class="history-item" href="{{ url_for('main.dashboard_for_date', date_string=day.date.isoformat()) }}">
+                        <div class="history-row">
+                            <div>
+                                <h3>{{ day.date.strftime('%b %d, %Y') }}</h3>
+                                <p class="meta-text">Status: <strong>{{ day.status.replace('_', ' ').title() }}</strong></p>
+                            </div>
+                            <div class="history-badge {{ day.status }}">{{ day.status.replace('_', ' ').title() }}</div>
+                        </div>
+                        <div class="history-stats">
+                            <span>{{ day.completed_count }} completed</span>
+                            <span>{{ day.total_count }} items</span>
+                        </div>
+                        {% if day.notes %}
+                            <p class="notes-indicator">Notes saved</p>
+                        {% endif %}
+                    </a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty-state">No workout history available for this period.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

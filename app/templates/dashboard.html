@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="dashboard-page">
+    <div class="page-header sticky-header">
+        <div class="title-row">
+            <div>
+                <p class="section-label">{{ personal_greeting or 'Selected date' }}</p>
+                <h1 id="selected-date">{{ selected_date.strftime('%A, %B %d, %Y') }}</h1>
+                <p class="intro-text">Ready for today&#39;s mobility routine?</p>
+            </div>
+            <div class="date-controls">
+                <a class="button button-secondary" id="previous-date" href="#">Previous</a>
+                <a class="button button-secondary" id="today-button" href="{{ url_for('main.dashboard') }}">Today</a>
+                <a class="button button-secondary" id="next-date" href="#">Next</a>
+            </div>
+        </div>
+        <div class="status-row" id="status-row">
+            <div>
+                <p class="stat-label">Status</p>
+                <p id="workout-status" class="stat-value">Loading...</p>
+            </div>
+            <div>
+                <p class="stat-label">Progress</p>
+                <p id="percent-complete" class="stat-value">0%</p>
+            </div>
+            <div>
+                <p class="stat-label">Completed</p>
+                <p id="completed-count" class="stat-value">0/0</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="workout-sections" class="section-list">
+        <div class="loading-panel">Loading workout...</div>
+    </div>
+
+    <div class="notes-card card">
+        <div class="card-header">
+            <h2>Daily notes</h2>
+        </div>
+        <textarea id="daily-notes" rows="4" placeholder="Add workout notes..."></textarea>
+        <p class="field-help" id="notes-status">Notes save automatically.</p>
+    </div>
+
+    <div class="action-row">
+        <button class="button button-danger" id="reset-workout">Reset progress</button>
+        <button class="button button-primary" id="mark-all-complete">Mark all complete</button>
+    </div>
+
+    <div id="page-message" class="message hidden"></div>
+</section>
+{% endblock %}

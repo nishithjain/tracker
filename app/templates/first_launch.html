@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="setup-page">
+    <div class="card setup-card">
+        <h1>Welcome to Daily Mobility Tracker</h1>
+        <p class="intro-text">Enter your name to personalize your workout tracker.</p>
+        <form method="post" novalidate>
+            <div class="form-field">
+                <label for="person_name">Name</label>
+                <input id="person_name" name="person_name" type="text" autocomplete="name" maxlength="50" autofocus value="{{ person_name|e }}">
+            </div>
+            {% if error_message %}
+                <p class="error-text">{{ error_message }}</p>
+            {% endif %}
+            <button type="submit" class="button button-primary">Continue</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

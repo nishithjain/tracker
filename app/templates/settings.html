@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="settings-page">
+    <div class="page-header">
+        <div class="title-row">
+            <div>
+                <p class="section-label">Settings</p>
+                <h1>Personal details</h1>
+            </div>
+        </div>
+    </div>
+    <div class="card settings-card">
+        <form method="post" action="{{ url_for('profile.update_profile') }}" novalidate>
+            <div class="form-field">
+                <label for="person_name">Name</label>
+                <input id="person_name" name="person_name" type="text" autocomplete="name" maxlength="50" value="{{ person_name|e }}">
+            </div>
+            {% if error_message %}
+                <p class="error-text">{{ error_message }}</p>
+            {% elif message == 'saved' %}
+                <p class="success-text">Settings saved successfully.</p>
+            {% endif %}
+            <div class="action-row">
+                <button type="submit" class="button button-primary">Save Changes</button>
+                <a class="button button-secondary" href="{{ url_for('main.dashboard') }}">Cancel</a>
+            </div>
+        </form>
+    </div>
+    <div class="card export-card">
+        <h2>Export Data</h2>
+        <p class="intro-text">Download your workout history and progress as CSV files.</p>
+        {% if error_message %}
+            <p class="error-text">{{ error_message }}</p>
+        {% endif %}
+        <form method="get" class="export-form">
+            <div class="date-range-row">
+                <label for="from_date">From</label>
+                <input id="from_date" name="from_date" type="date" value="{{ from_date|default('') }}">
+                <label for="to_date">To</label>
+                <input id="to_date" name="to_date" type="date" value="{{ to_date|default('') }}">
+            </div>
+            <div class="preset-row">
+                <button type="submit" formaction="{{ url_for('profile.settings') }}" name="preset" value="7" class="button button-secondary">Last 7 days</button>
+                <button type="submit" formaction="{{ url_for('profile.settings') }}" name="preset" value="30" class="button button-secondary">Last 30 days</button>
+                <button type="submit" formaction="{{ url_for('profile.settings') }}" name="preset" value="month" class="button button-secondary">Current month</button>
+            </div>
+            <div class="export-buttons">
+                <button type="submit" formaction="{{ url_for('export.all_zip') }}" class="button button-primary">Export All Data</button>
+                <button type="submit" formaction="{{ url_for('export.workout_history_csv') }}" class="button button-secondary">Workout History CSV</button>
+                <button type="submit" formaction="{{ url_for('export.exercise_details_csv') }}" class="button button-secondary">Exercise Details CSV</button>
+                <button type="submit" formaction="{{ url_for('export.statistics_csv') }}" class="button button-secondary">Statistics Summary CSV</button>
+            </div>
+        </form>
+        <p class="privacy-note">Your exported file may contain your name, workout history, and personal notes. Store it securely.</p>
+    </div>
+    <div class="card info-card">
+        <h2>Application information</h2>
+        <p>Your name is stored in the local SQLite database at <code>instance/workout_tracker.db</code>.</p>
+        <p>The app will ask for your name again if you reset initial setup.</p>
+    </div>
+    <div class="card reset-card">
+        <h2>Reset initial setup</h2>
+        <p>This will ask for the person's name again. Your workout history will not be deleted.</p>
+        <form method="post" action="{{ url_for('profile.reset_setup') }}" onsubmit="return confirm('This will ask for the person\'s name again. Your workout history will not be deleted. Continue?');">
+            <button type="submit" class="button button-danger">Reset initial setup</button>
+        </form>
+    </div>
+</section>
+{% endblock %}
