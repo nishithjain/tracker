@@ -6,7 +6,6 @@ import androidx.room.Query
 import androidx.room.Update
 import com.example.dailymobilitytracker.data.local.entity.ExerciseCompletionEntity
 import kotlinx.coroutines.flow.Flow
-import java.time.LocalDate
 
 @Dao
 interface ExerciseCompletionDao {

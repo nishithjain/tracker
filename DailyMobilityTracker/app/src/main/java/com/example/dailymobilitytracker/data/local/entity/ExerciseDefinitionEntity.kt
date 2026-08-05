@@ -1,12 +1,21 @@
 package com.example.dailymobilitytracker.data.local.entity
 
 import androidx.room.Entity
+import androidx.room.Index
 import androidx.room.PrimaryKey
 import java.time.LocalDateTime
 
-@Entity(tableName = "exercise_definitions")
+@Entity(
+    tableName = "exercise_definitions",
+    indices = [
+        Index(value = ["sectionId"]),
+        Index(value = ["workoutId"]),
+        Index(value = ["sectionOrder", "exerciseOrder"])
+    ]
+)
 data class ExerciseDefinitionEntity(
     @PrimaryKey val exerciseId: String,
+    val workoutId: String = "daily_mobility_routine",
     val sectionId: String,
     val sectionName: String,
     val exerciseName: String,
@@ -16,6 +25,7 @@ data class ExerciseDefinitionEntity(
     val minimumSeconds: Int?,
     val maximumSeconds: Int?,
     val perSide: Boolean,
+    val customTargetText: String? = null,
     val exerciseOrder: Int,
     val sectionOrder: Int,
     val instructions: String,

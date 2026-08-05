@@ -1,13 +1,23 @@
+# Android / Gradle
+DailyMobilityTracker/.gradle/
+DailyMobilityTracker/**/build/
+DailyMobilityTracker/local.properties
+DailyMobilityTracker/keystore.properties
+DailyMobilityTracker/*.jks
+DailyMobilityTracker/*.keystore
+DailyMobilityTracker/*.iml
+DailyMobilityTracker/.idea/
+*.apk
+*.ap_
+*.dex
+*.class
+
+# Python leftovers
+.venv/
 __pycache__/
 *.pyc
-*.pyo
-*.pyd
-.Python
-env/
-.venv/
-venv/
-instance/*.db
+instance/
+
+# OS / IDE
 .DS_Store
-coverage.xml
-htmlcov/
-.pytest_cache/
+Thumbs.db

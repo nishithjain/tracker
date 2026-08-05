@@ -1,6 +1,5 @@
 package com.example.dailymobilitytracker.data.config
 
-import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -23,6 +22,7 @@ data class WorkoutSection(
     val name: String,
     val description: String,
     val order: Int,
+    val active: Boolean = true,
     val exercises: List<WorkoutExercise>
 )
 
@@ -37,6 +37,7 @@ data class WorkoutExercise(
     val minimumSeconds: Int? = null,
     val maximumSeconds: Int? = null,
     val perSide: Boolean,
+    val customTargetText: String? = null,
     val instructions: String,
     val active: Boolean
 )

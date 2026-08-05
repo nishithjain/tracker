@@ -15,9 +15,11 @@ class WorkoutRepository(
 ) {
     fun getWorkoutDayFlow(date: LocalDate): Flow<WorkoutDayEntity?> = workoutDayDao.getDayFlow(date)
     suspend fun getWorkoutDay(date: LocalDate): WorkoutDayEntity? = workoutDayDao.getDay(date)
+    suspend fun getWorkoutDayById(id: Long): WorkoutDayEntity? = workoutDayDao.getDayById(id)
     suspend fun insertWorkoutDay(day: WorkoutDayEntity): Long = workoutDayDao.insertDay(day)
     suspend fun updateWorkoutDay(day: WorkoutDayEntity) = workoutDayDao.updateDay(day)
-    suspend fun getAllDays(): List<WorkoutDayEntity> = workoutDayDao.getAllDaysFlow().let { throw IllegalStateException("Use flow for all days") }
+    suspend fun getAllDays(): List<WorkoutDayEntity> = workoutDayDao.getAllDays()
+    fun getAllDaysFlow(): Flow<List<WorkoutDayEntity>> = workoutDayDao.getAllDaysFlow()
     suspend fun getDaysBetween(from: LocalDate, to: LocalDate): List<WorkoutDayEntity> = workoutDayDao.getDaysBetween(from, to)
     suspend fun countDaysBetween(from: LocalDate, to: LocalDate): Int = workoutDayDao.countDaysBetween(from, to)
     suspend fun countByStatus(status: String): Int = workoutDayDao.countByStatus(status)

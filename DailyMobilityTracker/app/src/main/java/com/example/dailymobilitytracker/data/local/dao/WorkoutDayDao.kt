@@ -10,6 +10,9 @@ import java.time.LocalDate
 
 @Dao
 interface WorkoutDayDao {
+    @Query("SELECT * FROM workout_days WHERE id = :id LIMIT 1")
+    suspend fun getDayById(id: Long): WorkoutDayEntity?
+
     @Query("SELECT * FROM workout_days WHERE workoutDate = :date LIMIT 1")
     suspend fun getDay(date: LocalDate): WorkoutDayEntity?
 
@@ -18,6 +21,9 @@ interface WorkoutDayDao {
 
     @Query("SELECT * FROM workout_days ORDER BY workoutDate DESC")
     fun getAllDaysFlow(): Flow<List<WorkoutDayEntity>>
+
+    @Query("SELECT * FROM workout_days ORDER BY workoutDate DESC")
+    suspend fun getAllDays(): List<WorkoutDayEntity>
 
     @Insert
     suspend fun insertDay(day: WorkoutDayEntity): Long
