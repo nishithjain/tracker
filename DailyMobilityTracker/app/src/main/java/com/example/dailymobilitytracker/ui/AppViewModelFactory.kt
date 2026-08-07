@@ -22,7 +22,10 @@ class AppViewModelFactory(
                 DashboardViewModel(
                     container.profileUseCase,
                     container.workoutUseCase,
-                    container.configurationSyncUseCase
+                    container.configurationSyncUseCase,
+                    container.dateTimeProvider,
+                    container.workoutDatePolicy,
+                    container.timerCoordinator
                 ) as T
             modelClass.isAssignableFrom(HistoryViewModel::class.java) ->
                 HistoryViewModel(container.historyUseCase) as T
@@ -33,6 +36,9 @@ class AppViewModelFactory(
                     container.profileUseCase,
                     container.configurationSyncUseCase,
                     container.exportUseCase,
+                    container.timerSettingsRepository,
+                    container.backupCoordinator,
+                    container.restoreCoordinator,
                     container.appVersionName,
                     container.databaseVersion
                 ) as T

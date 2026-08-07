@@ -13,6 +13,7 @@ import com.example.dailymobilitytracker.data.local.entity.WorkoutSectionEntity
 import com.example.dailymobilitytracker.data.repository.ExerciseDefinitionRepository
 import com.example.dailymobilitytracker.data.repository.ProfileRepository
 import com.example.dailymobilitytracker.data.repository.WorkoutRepository
+import com.example.dailymobilitytracker.domain.DefaultWorkoutDatePolicy
 import com.example.dailymobilitytracker.domain.model.WorkoutStatus
 import com.example.dailymobilitytracker.domain.usecase.ProfileUseCase
 import com.example.dailymobilitytracker.domain.usecase.WorkoutUseCase
@@ -28,12 +29,15 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import java.time.Clock
 import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.ZoneId
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class RoomDatabaseTest {
+    private val fixedToday: LocalDate = LocalDate.of(2026, 8, 6)
     private lateinit var database: AppDatabase
     private lateinit var profileUseCase: ProfileUseCase
     private lateinit var workoutUseCase: WorkoutUseCase
@@ -45,20 +49,29 @@ class RoomDatabaseTest {
         database = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
             .allowMainThreadQueries()
             .build()
-        val dateTimeProvider = DateTimeProvider()
+        val zone = ZoneId.systemDefault()
+        val clock = Clock.fixed(fixedToday.atStartOfDay(zone).toInstant(), zone)
+        val dateTimeProvider = DateTimeProvider(clock)
+        val workoutDatePolicy = DefaultWorkoutDatePolicy(dateTimeProvider)
+        val editingSettings = com.example.dailymobilitytracker.testing.FakeWorkoutEditingSettingsRepository()
         val profileRepository = ProfileRepository(database.profileDao())
         exerciseDefinitionRepository = ExerciseDefinitionRepository(database.exerciseDefinitionDao())
         val workoutRepository = WorkoutRepository(
             database.workoutDayDao(),
             database.exerciseCompletionDao(),
-            exerciseDefinitionRepository
+            exerciseDefinitionRepository,
+            workoutDatePolicy,
+            editingSettings
         )
-        profileUseCase = ProfileUseCase(profileRepository, dateTimeProvider)
+        val photoStorage = com.example.dailymobilitytracker.data.profile.ProfilePhotoStorage(context)
+        profileUseCase = ProfileUseCase(profileRepository, dateTimeProvider, photoStorage)
         workoutUseCase = WorkoutUseCase(
             database,
             workoutRepository,
             exerciseDefinitionRepository,
-            dateTimeProvider
+            dateTimeProvider,
+            workoutDatePolicy,
+            editingSettings
         )
         runBlocking { seedDefinitions() }
     }
@@ -163,7 +176,7 @@ class RoomDatabaseTest {
 
     @Test
     fun uniqueWorkoutDateAndToggle() = runBlocking {
-        val date = LocalDate.of(2026, 8, 5)
+        val date = fixedToday
         assertTrue(workoutUseCase.toggleExercise(date, "cat_cow") is Result.Success)
         val day = database.workoutDayDao().getDay(date)
         assertNotNull(day)
@@ -184,7 +197,7 @@ class RoomDatabaseTest {
 
     @Test
     fun markAllCompleteAndResetPreservesNotes() = runBlocking {
-        val date = LocalDate.of(2026, 8, 5)
+        val date = fixedToday
         assertTrue(workoutUseCase.saveNotes(date, "Felt good") is Result.Success)
         assertTrue(workoutUseCase.markAllComplete(date) is Result.Success)
         val completed = database.workoutDayDao().getDay(date)
@@ -227,7 +240,7 @@ class RoomDatabaseTest {
                 updatedAt = now
             )
         )
-        val date = LocalDate.of(2026, 8, 6)
+        val date = fixedToday
         assertTrue(workoutUseCase.markAllComplete(date) is Result.Success)
         val day = database.workoutDayDao().getDay(date)
         assertEquals(WorkoutStatus.COMPLETED, day!!.status)

@@ -151,7 +151,13 @@ fun AppNavHost(
                             launchSingleTop = true
                         }
                     },
-                    onMessage = ::showMessage
+                    onMessage = ::showMessage,
+                    onOpenProfileSettings = {
+                        navController.navigate(Routes.SETTINGS) {
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    }
                 )
             }
             composable(Routes.HISTORY) {

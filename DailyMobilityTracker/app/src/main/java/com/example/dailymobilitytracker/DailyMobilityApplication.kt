@@ -11,4 +11,9 @@ class DailyMobilityApplication : Application() {
         super.onCreate()
         container = AppContainer(applicationContext)
     }
+
+    fun recreateContainer() {
+        runCatching { container.release() }
+        container = AppContainer(applicationContext)
+    }
 }

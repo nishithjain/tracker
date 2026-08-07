@@ -1,5 +1,6 @@
 package com.example.dailymobilitytracker.domain.model
 
+import com.example.dailymobilitytracker.domain.WorkoutDateMode
 import java.time.LocalDate
 import java.time.LocalDateTime
 
@@ -7,6 +8,10 @@ data class DashboardExercise(
     val exerciseId: String,
     val name: String,
     val targetText: String,
+    val trackingType: String,
+    val targetSeconds: Int? = null,
+    val minimumSeconds: Int? = null,
+    val maximumSeconds: Int? = null,
     val perSide: Boolean,
     val perSideText: String?,
     val instructions: String,
@@ -16,7 +21,10 @@ data class DashboardExercise(
     val sectionName: String,
     val sectionOrder: Int,
     val exerciseOrder: Int
-)
+) {
+    val supportsTimer: Boolean
+        get() = trackingType == "seconds" || trackingType == "hold_range"
+}
 
 data class DashboardSection(
     val sectionId: String,
@@ -30,6 +38,10 @@ data class DashboardUiModel(
     val personName: String,
     val selectedDate: LocalDate,
     val isToday: Boolean,
+    val allowNonTodayEditing: Boolean,
+    val isEditable: Boolean,
+    val canRunLiveTimer: Boolean,
+    val dateMode: WorkoutDateMode,
     val status: String,
     val statusLabel: String,
     val completedCount: Int,
@@ -39,7 +51,8 @@ data class DashboardUiModel(
     val currentStreak: Int,
     val notes: String,
     val sections: List<DashboardSection>,
-    val notesSaveState: NotesSaveState = NotesSaveState.Idle
+    val notesSaveState: NotesSaveState = NotesSaveState.Idle,
+    val hasRecordedWorkout: Boolean = true
 )
 
 enum class NotesSaveState {

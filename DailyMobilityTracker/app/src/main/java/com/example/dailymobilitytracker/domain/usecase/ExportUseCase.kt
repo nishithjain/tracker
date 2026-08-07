@@ -59,8 +59,15 @@ class ExportUseCase(
                     )
                 }
                 ExportType.STATISTICS -> {
+                    val profile = profileRepository.getProfile()
                     val stats = statisticsUseCase.getStatistics()
-                    val csv = exportService.statisticsCsv(personName, stats)
+                    val csv = exportService.statisticsCsv(
+                        personName = personName,
+                        stats = stats,
+                        dateOfBirth = profile?.dateOfBirth?.toString(),
+                        gender = profile?.gender?.displayLabel(),
+                        hasProfilePhoto = !profile?.profilePhotoPath.isNullOrBlank()
+                    )
                     Result.Success(
                         ExportPayload(
                             filename = "statistics_$stamp.csv",
@@ -81,6 +88,7 @@ class ExportUseCase(
                     )
                 }
                 ExportType.ALL_ZIP -> {
+                    val profile = profileRepository.getProfile()
                     val stats = statisticsUseCase.getStatistics()
                     val definitions = exerciseDefinitionRepository.getAllDefinitions()
                     val files = mapOf(
@@ -90,7 +98,13 @@ class ExportUseCase(
                         "exercise_details_$stamp.csv" to exportService.exerciseDetailsCsv(
                             personName, days, completionsByDay
                         ),
-                        "statistics_$stamp.csv" to exportService.statisticsCsv(personName, stats),
+                        "statistics_$stamp.csv" to exportService.statisticsCsv(
+                            personName = personName,
+                            stats = stats,
+                            dateOfBirth = profile?.dateOfBirth?.toString(),
+                            gender = profile?.gender?.displayLabel(),
+                            hasProfilePhoto = !profile?.profilePhotoPath.isNullOrBlank()
+                        ),
                         "exercise_definitions_$stamp.csv" to exportService.exerciseDefinitionsCsv(definitions)
                     )
                     Result.Success(

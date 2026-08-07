@@ -102,10 +102,19 @@ class CsvExportService(
         return CsvWriter.encode(headers, rows)
     }
 
-    fun statisticsCsv(personName: String, stats: StatisticsUiModel): String {
+    fun statisticsCsv(
+        personName: String,
+        stats: StatisticsUiModel,
+        dateOfBirth: String? = null,
+        gender: String? = null,
+        hasProfilePhoto: Boolean = false
+    ): String {
         val headers = listOf("metric", "value")
         val rows = listOf(
             mapOf("metric" to "Person Name", "value" to personName),
+            mapOf("metric" to "Date of Birth", "value" to (dateOfBirth ?: "")),
+            mapOf("metric" to "Gender", "value" to (gender ?: "")),
+            mapOf("metric" to "Has Profile Photo", "value" to if (hasProfilePhoto) "Yes" else "No"),
             mapOf("metric" to "Current Streak", "value" to stats.currentStreak),
             mapOf("metric" to "Longest Streak", "value" to stats.longestStreak),
             mapOf("metric" to "Completed Workouts Last 7 Days", "value" to stats.completedLast7Days),

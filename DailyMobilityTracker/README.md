@@ -5,14 +5,48 @@ Native Android app for tracking a daily mobility, activation, and cool-down rout
 ## Features
 
 - First-launch profile setup with personalized greeting
+- Optional profile photo, date of birth, and gender (local-only)
+- Circular profile avatar on the Dashboard header (opens Settings)
 - Factory workout template in `assets/workouts.json`; editable active config in Room
 - In-app Workout & Exercise Editor (Manage Workout): sections, exercises, reorder, import/export JSON, restore defaults
 - Daily exercise tracking with sections, targets, instructions, and notes
+- Optional Settings preference to allow editing past and future workouts (OFF by default)
+- Built-in exercise timers (live countdown remains today-only)
 - Mark all complete and reset day (with optional notes clear)
 - History with 7-day, 30-day, current-month, and all filters
 - Statistics: streaks, completion rates, most skipped exercise
 - CSV/ZIP progress export and separate `workouts.json` configuration export
 - Fully offline — no internet permission, no accounts, no cloud sync
+
+## Editing Past and Future Workouts
+
+Default behaviour:
+
+- Only **today** can be edited
+- Past and future dates are view-only
+
+Optional Settings preference:
+
+**Settings → Workout Editing → Allow editing past and future workouts** (OFF by default)
+
+When enabled, users can modify for past and future dates:
+
+- Exercise completion
+- Notes
+- Actual reps/seconds (via completion updates)
+- Mark All Complete
+- Reset Day
+
+Additional rules:
+
+- Changes to past records recalculate statistics and streaks
+- Future records are created only when actually edited
+- Merely viewing a date never creates data
+- Live exercise timers remain available only for today
+- Existing historical snapshots are preserved
+- Previously untracked historical dates use the currently active workout configuration if first created through editing
+- `completedAt` / `updatedAt` reflect the real edit time; the UI labels completion as “Recorded at …”
+- Complete Backup/Restore does **not** include DataStore preferences (timer + this editing flag)
 
 ## Technology stack
 
@@ -90,6 +124,25 @@ Command-line sync / build from `DailyMobilityTracker`:
 1. Settings → About phone → tap Build number seven times
 2. Settings → Developer options → enable USB debugging
 3. Confirm the RSA fingerprint dialog on the phone when prompted
+
+## Application Icon
+
+Source artwork:
+
+```text
+resources/icon.png
+```
+
+Generated Android launcher resources live under `app/src/main/res/mipmap-*` (`ic_launcher`, `ic_launcher_round`, `ic_launcher_foreground`) plus adaptive XML in `mipmap-anydpi-v26` and background colour `values/ic_launcher_background.xml` (`#FFFFFF`).
+
+Regenerate icons (development machine, requires Pillow):
+
+```powershell
+python scripts/generate_launcher_icons.py
+.\gradlew.bat assembleDebug
+```
+
+After installing a new APK, Android launchers may cache the previous icon. If the home-screen icon looks stale, uninstall the old build and reinstall, or restart the emulator/launcher.
 
 ## Build debug APK
 
@@ -219,6 +272,30 @@ Optional `customTargetText` overrides the displayed target while structured valu
 - Deactivating an exercise or section hides it from future workouts; history rows are not deleted
 - Old completed percentages are **not** recalculated against the newest configuration
 
+### Editing past and future workouts
+
+By default, workout progress (exercise completion, notes, Mark All Complete, Reset Day) can be changed **only for today’s local calendar date**.
+
+Settings → **Workout Editing** → **Allow editing past and future workouts** (OFF by default):
+
+- When **OFF**: today is editable; past and future dates are view-only
+- When **ON**: past and future workout records can also be changed
+
+Behaviour notes:
+
+- Changes to past records recalculate statistics and streaks through the existing Flow/repository pipeline
+- Future records are created only when actually edited — merely viewing a date never creates Room rows
+- Existing historical exercise snapshots (names, targets, section labels) are preserved when editing a tracked day
+- Previously untracked historical dates use the **currently active** workout configuration when first created through editing (historical configs are not reconstructed)
+- `completedAt` / `updatedAt` use the actual modification time; `workoutDate` remains the tracked calendar day (UI shows “Recorded at …”)
+- Live exercise timers remain available **only for today**, even when non-today editing is enabled
+- Existing installations keep the setting OFF until the user enables it
+- Complete Backup/Restore intentionally excludes DataStore preferences (timer + workout-editing); those stay on-device
+
+The rule is enforced in `WorkoutDatePolicy` (preference-aware `canEdit`), `WorkoutUseCase`, and `WorkoutRepository`, with UI driven by `DashboardUiModel.isEditable`.
+
+“Today” uses the device local timezone via `DateTimeProvider` (`ZoneId.systemDefault()` / injectable `Clock`). Returning the app to the foreground refreshes the calendar day so midnight transitions do not require a restart.
+
 ### Import / export workouts.json
 
 - **Export**: Settings → Manage Workout → Export (active items by default; optional include inactive)
@@ -289,6 +366,17 @@ From Settings:
 Exports use UTF-8 (with BOM), escape commas/quotes/newlines, convert booleans to Yes/No, and prefix formula-like values (`=`, `+`, `-`, `@`) with `'` during export only.
 
 Share uses cache + FileProvider + the system share sheet. Saving uses `CreateDocument` (no broad storage permissions).
+
+## Profile details
+
+Name is required. Profile photo, date of birth, and gender are optional and can be set during first-launch setup or later in Settings.
+
+- Photos are copied into private app storage (`files/profile/`) after picker selection; Room stores only a relative path
+- No broad storage permissions and no Internet permission are required
+- Dashboard shows a circular avatar at the top-right (initial/default when no photo)
+- Reset setup preserves name, photo, DOB, and gender and prefills them on the setup screen
+- CSV statistics may include name, DOB, gender, and `Has Profile Photo` (never the photo binary or absolute path)
+- `workouts.json` never includes profile fields
 
 ## Privacy
 
